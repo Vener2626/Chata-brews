@@ -1,0 +1,404 @@
+/* --- 1. CORE LAYOUT FIX (CRITICAL) --- */
+body { 
+    margin: 0; 
+    padding: 0; 
+    font-family: 'Inter', 'Arial', sans-serif; 
+    display: flex; /* Sidebar and Wrapper side-by-side */
+    background-color: #FFFFFF; 
+    height: 100vh; 
+    width: 100vw;
+}
+
+/* Ensure the sidebar doesn't shrink and stays fixed */
+.sidebar {
+    flex-shrink: 0; 
+    width: 260px; /* Standard sidebar width */
+    height: 100vh;
+}
+
+.reports-wrapper {
+    flex-grow: 1;
+    padding: 40px;
+    height: 100vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* Header & Export Button */
+.reports-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.export-report-btn {
+    padding: 12px 24px;
+    background-color: #D16A00;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Tab Buttons */
+.filter-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.tab-btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.tab-btn.active {
+    background-color: #D16A00;
+    color: white;
+    border-color: #D16A00;
+}
+
+/* Metric Cards */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.metric-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #f0f0f0;
+}
+
+.metric-info .label { color: #666; font-size: 0.9rem; }
+.metric-info h2 { margin: 5px 0; font-size: 1.8rem; color: #1A1A1A; }
+.trend.up { color: #28a745; font-size: 0.85rem; font-weight: bold; }
+
+.metric-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+}
+
+/* Icon Colors */
+.metric-icon.revenue { background: #E3F2FD; color: #1976D2; }
+.metric-icon.transactions { background: #FFF3E0; color: #E65100; }
+.metric-icon.avg { background: #F3E5F5; color: #7B1FA2; }
+
+/* Table Styling */
+.reports-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.reports-table th {
+    text-align: left;
+    padding: 15px 20px;
+    background: #f8f9fa;
+    color: #666;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.reports-table td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Unified Category Badges */
+.category-badge {
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.badge-horchata { background-color: #FFF3E0; color: #D16A00; }
+.badge-cookies { background-color: #FFFDE7; color: #FBC02D; }
+.badge-nachos { background-color: #FFF3E0; color: #FB8C00; }
+.badge-general { background-color: #F5F5F5; color: #757575; }
+
+/* Chart Layout Grid */
+.charts-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding-right: 20px;
+}
+
+.chart-container {
+    position: relative;
+    background: #fff;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    height: 420px;
+    width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.chart-container h3 {
+    margin: 0 0 20px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Ensure canvas behaves with Chart.js responsive settings */
+canvas {
+    width: 100% !important;
+    height: 340px !important; /* Fixed internal height for better rendering */
+}
+
+/* ─── Modal Overlay ──────────────────────────────────────────── */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(3px);
+    animation: fadeInOverlay 0.2s ease;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+@keyframes fadeInOverlay {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ─── Modal Card ─────────────────────────────────────────────── */
+.modal-content {
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+    border-radius: 16px;
+    width: 480px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+    animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* ─── Modal Header ───────────────────────────────────────────── */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px 18px;
+    background: linear-gradient(135deg, #D16A00 0%, #E8820A 100%);
+    color: white;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-header h3 i {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.close-modal {
+    cursor: pointer;
+    font-size: 22px;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1;
+    transition: color 0.15s;
+}
+
+.close-modal:hover { color: white; }
+
+/* ─── Modal Body ─────────────────────────────────────────────── */
+.modal-body {
+    padding: 24px;
+}
+
+/* ─── Input Groups ───────────────────────────────────────────── */
+.export-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 7px;
+}
+
+.input-group select,
+.input-group input[type="date"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #e8e8e8;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #333;
+    background: #fafafa;
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+    box-sizing: border-box;
+    appearance: auto;
+}
+
+.input-group select:focus,
+.input-group input[type="date"]:focus {
+    border-color: #D16A00;
+    background: #fff;
+}
+
+/* ─── Time Range Section ─────────────────────────────────────── */
+#rangeSection {
+    margin-bottom: 20px;
+}
+
+#rangeSection > .input-group > label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 9px;
+}
+
+/* ─── Range Toggle Buttons ───────────────────────────────────── */
+.range-btn-group {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.range-btn {
+    padding: 10px 6px;
+    border: 1.5px solid #e8e8e8;
+    border-radius: 10px;
+    background: #fafafa;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #666;
+    transition: all 0.15s ease;
+    text-align: center;
+}
+
+.range-btn:hover {
+    border-color: #D16A00;
+    color: #D16A00;
+    background: #FFF8F2;
+}
+
+.range-btn.active {
+    background: linear-gradient(135deg, #D16A00 0%, #E8820A 100%);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(209, 106, 0, 0.35);
+}
+
+/* ─── Range Hint ─────────────────────────────────────────────── */
+.range-hint {
+    margin: 10px 0 0 0;
+    font-size: 0.8rem;
+    color: #aaa;
+    font-style: italic;
+    text-align: center;
+}
+
+/* ─── Divider ────────────────────────────────────────────────── */
+.modal-divider {
+    height: 1px;
+    background: #f0f0f0;
+    margin: 4px 0 20px;
+}
+
+/* ─── Generate Button ────────────────────────────────────────── */
+#confirmExportBtn {
+    width: 100%;
+    padding: 13px 0;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #D16A00 0%, #E8820A 100%);
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 14px rgba(209, 106, 0, 0.3);
+}
+
+#confirmExportBtn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(209, 106, 0, 0.4);
+}
+
+#confirmExportBtn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(209, 106, 0, 0.3);
+}
+
+/* ─── Trend Colors ───────────────────────────────────────────── */
+.trend.down { color: #dc3545; font-size: 0.85rem; font-weight: bold; }
+
+/* ─── Range Pickers ──────────────────────────────────────────── */
+.range-picker {
+    margin-top: 14px;
+    animation: fadeInPicker 0.18s ease;
+}
+
+@keyframes fadeInPicker {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

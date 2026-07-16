@@ -1,0 +1,130 @@
+/* --- Sidebar Container --- */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, #D16A00 0%, #FF9B2E 100%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+/* Sidebar Logo/Header Section */
+.sidebar-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo-container {
+    background-color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin: 0 auto;
+    /* Flexbox centers the icon perfectly */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-container i {
+    /* This gives the icon that brownish coffee color from your design */
+    color: #A36B3F; 
+    font-size: 30px; /* Adjust size as needed */
+}
+
+.sidebar-header h1 {
+    font-size: 1.2rem;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.sidebar-header p {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin: 0;
+}
+
+/* Navigation Menu */
+.sidebar-menu {
+    flex-grow: 1;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    margin-bottom: 8px;
+}
+
+.menu-item:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.menu-item i {
+    width: 25px;
+    margin-right: 15px;
+    font-size: 1.1em;
+    text-align: center;
+}
+
+/* Active State (White Background, Orange Text) */
+.menu-item.active {
+    background-color: #FFFFFF;
+    color: #D16A00;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Logout Item at Bottom */
+.logout-container {
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 20px;
+}
+
+/* Mobile Sidebar behavior */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 10px;
+        flex-direction: row;
+        justify-content: space-around;
+        position: relative;
+    }
+    .sidebar-header, .logout-container, .menu-item span {
+        display: none; /* Hides text/logo on very small screens to save space */
+    }
+    .menu-item {
+        margin-bottom: 0;
+        padding: 10px;
+    }
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 1000;
+}
+.modal-content {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.modal-actions {
+    margin-top: 1.5rem;
+    display: flex; gap: 10px; justify-content: center;
+}
+.btn-cancel { background: #eee; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px; }
+.btn-confirm { background: #d9534f; color: white; text-decoration: none; padding: 10px 20px; border-radius: 4px; }

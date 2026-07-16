@@ -1,0 +1,150 @@
+/* --- CRITICAL FIX --- */
+body {
+    margin: 0;
+    padding: 0;
+    display: flex; /* This forces the sidebar and content to be side-by-side */
+    flex-direction: row; /* Horizontal alignment */
+    min-height: 100vh;
+    background-color: #FFFFFF;
+    font-family: Arial, sans-serif;
+}
+
+/* Ensure the sidebar doesn't shrink */
+.sidebar {
+    flex-shrink: 0; 
+    width: 250px;
+}
+ 
+       /* Basic Page Reset */
+        body { background-color: #FFFFFF; font-family: Arial, sans-serif; display: flex; overflow: hidden; }
+        
+        /* Main Layout Section */
+        .products-wrapper { flex-grow: 1; padding: 40px; overflow-y: auto; box-sizing: border-box; }
+        
+        /* Products Header Section (Text & Add Button) */
+        .products-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 30px; }
+        .header-text h1 { font-size: 2rem; color: #1A1A1A; margin: 0 0 5px 0; font-weight: 700; }
+        .header-text p { font-size: 1rem; color: #666; margin: 0; }
+        
+        /* The specific Orange "Add Product" button look */
+        .add-product-btn { padding: 12px 24px; background-color: #D16A00; color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background-color 0.2s ease; }
+        .add-product-btn:hover { background-color: #B25A00; }
+        
+        /* Category Badge Styling (e.g., Orange, Yellow) */
+        .category-badge { padding: 5px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 500; text-transform: capitalize; background-color: #FFF9EB; color: #D16A00; }
+        .category-badge.nachos { background-color: #FFF9F2; color: #B25A00; }
+        
+        /* Quality Badge Styling (Green, Blue) */
+        .quality-badge { padding: 5px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 500; text-transform: capitalize; background-color: #DCFCE7; color: #166534; }
+        .quality-badge.good { background-color: #DBEAFE; color: #1E40AF; }
+
+        /* Item Type Badge Styling (Cookie vs Ingredient) */
+        .item-type-badge { padding: 5px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 500; text-transform: capitalize; display: inline-block; }
+        .item-type-badge.cookie { background-color: #FFF3E0; color: #D16A00; }
+        .item-type-badge.ingredient { background-color: #E8F5E9; color: #2E7D32; }
+        
+        /* Products List Table (Recreating Figma Design) */
+        .products-table { width: 100%; border-collapse: collapse; background-color: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); }
+        thead th { text-align: left; color: #666; font-weight: 600; font-size: 0.85rem; padding: 15px 20px; border-bottom: 1px solid #EEE; text-transform: uppercase; letter-spacing: 0.05em; }
+        tbody tr:hover { background-color: #F8F9FA; cursor: pointer; }
+        tbody tr.active { background-color: #FFF9EB; }
+        tbody td { padding: 15px 20px; border-bottom: 1px solid #EEE; color: #333; font-size: 0.95rem; }
+        
+        /* Stock text colors (Sync with POS logic) */
+        .stock-text { color: #166534; font-weight: bold; }
+        .stock-text.low { color: #dc3545; }
+        
+        /* Actions Column (Edit/Delete icons) */
+        .action-icons { display: flex; gap: 15px; color: #aaa; cursor: pointer; }
+        .action-icons i:hover { color: #333; }
+        .action-icons i.fa-edit:hover { color: #007bff; }
+        .action-icons i.fa-trash:hover { color: #dc3545; }
+        
+        /* MODAL (Hidden by default) styling */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5); padding-top: 60px; }
+        .modal-content { background-color: #fefefe; margin: 5% auto; padding: 30px; border: 1px solid #888; width: 400px; border-radius: 12px; position: relative; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); }
+        .close-modal { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .close-modal:hover { color: black; text-decoration: none; cursor: pointer; }
+        
+        /* FORM Styling inside the Modal */
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-size: 0.9rem; font-weight: bold; color: #333; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ddd; box-sizing: border-box; font-size: 0.9rem; }
+        .form-group textarea { height: 80px; resize: none; }
+        .submit-btn { padding: 12px 24px; background-color: #D16A00; color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; width: 100%; transition: background-color 0.2s ease; }
+        .submit-btn:hover { background-color: #B25A00; }
+        .submit-btn:disabled { background-color: #E6D2C0; color: #555; cursor: not-allowed; }
+
+        /* Pagination Button Styling */
+.page-btn {
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    background: white;
+    color: #333;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.page-btn.active {
+    background-color: #D16A00; /* Matching your orange theme */
+    color: white;
+    border-color: #D16A00;
+}
+
+.page-btn:hover:not(.active) {
+    background-color: #fff5eb;
+    border-color: #D16A00;
+    color: #D16A00;
+}
+
+.page-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.product-toast {
+    visibility: hidden;
+    min-width: 300px;
+    background-color: #ffffff;
+    color: #333;
+    text-align: left;
+    border-radius: 10px;
+    padding: 16px;
+    position: fixed;
+    z-index: 1100; /* Higher than the modal */
+    right: 30px;
+    top: 30px;
+    font-size: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border-left: 5px solid #28a745; /* Green by default */
+    opacity: 0;
+    transition: opacity 0.4s, transform 0.4s, visibility 0.4s;
+    transform: translateX(20px);
+}
+
+.product-toast.show {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.product-toast.error {
+    border-left-color: #dc3545;
+}
+
+.product-toast.error #toastIcon {
+    color: #dc3545;
+}
+
+.toast-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#toastIcon {
+    font-size: 20px;
+    color: #28a745;
+}
